@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🍽 Indian Food Recipe Generator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ffe0b2, #fff3e0);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      background-color: white;
+      padding: 30px 25px;
+      border-radius: 15px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      color: #d84315;
+      font-size: 32px;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .recipe-name {
+      font-size: 26px;
+      font-weight: bold;
+      color: #bf360c;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      color: #ff6f00;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    ul, ol {
+      margin-top: 5px;
+      padding-left: 20px;
+      color: #444;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    button {
+      background-color: #ff7043;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 25px auto 0;
+      display: block;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #e64a19;
+    }
+
+    .emoji {
+      font-size: 22px;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🍲 Indian Food Recipe Generator</h1>
+    <div class="recipe-name" id="recipeName">Click the button to see a recipe!</div>
+
+    <div class="section-title">🧂 Ingredients:</div>
+    <ul id="ingredientsList"></ul>
+
+    <div class="section-title">👨‍🍳 Steps:</div>
+    <ol id="stepsList"></ol>
+
+    <button onclick="showNextRecipe()">Show Next Recipe</button>
+  </div>
+
+  <script>
+    const recipes = [
+      {
+        name: "Paneer Butter Masala",
+        ingredients: ["Paneer", "Tomato Puree", "Cream", "Butter", "Spices"],
+        steps: ["Heat butter in a pan", "Add tomato puree and spices", "Add paneer cubes", "Add cream and simmer", "Serve hot with naan"]
+      },
+      {
+        name: "Masala Dosa",
+        ingredients: ["Dosa batter", "Boiled potatoes", "Mustard seeds", "Curry leaves", "Onions"],
+        steps: ["Prepare dosa batter", "Cook potatoes with spices", "Spread masala on dosa", "Fold and serve with chutney"]
+      },
+      {
+        name: "Rajma Chawal",
+        ingredients: ["Rajma (kidney beans)", "Rice", "Onion", "Tomato", "Ginger-garlic paste"],
+        steps: ["Soak and boil rajma", "Make onion-tomato gravy", "Add rajma and cook", "Serve with steamed rice"]
+      },
+      {
+        name: "Aloo Paratha",
+        ingredients: ["Wheat flour", "Boiled potatoes", "Spices", "Butter"],
+        steps: ["Make dough from wheat flour", "Stuff with spiced potato mix", "Roll and roast on tawa", "Apply butter and serve hot"]
+      },
+      {
+        name: "Chole Bhature",
+        ingredients: ["Chickpeas", "Onions", "Tomatoes", "Flour", "Spices"],
+        steps: ["Boil chickpeas", "Cook chole masala", "Make dough for bhature", "Fry bhature and serve with chole"]
+      },
+      {
+        name: "Palak Paneer",
+        ingredients: ["Spinach", "Paneer", "Onion", "Garlic", "Cream"],
+        steps: ["Blanch and blend spinach", "Cook with spices", "Add paneer and cream", "Serve hot"]
+      },
+      {
+        name: "Pav Bhaji",
+        ingredients: ["Pav buns", "Potatoes", "Tomatoes", "Onions", "Butter", "Spices"],
+        steps: ["Mash and cook vegetables with spices", "Toast pav with butter", "Serve hot with bhaji and onions"]
+      },
+      {
+        name: "Poha",
+        ingredients: ["Flattened rice", "Onion", "Mustard seeds", "Curry leaves", "Peanuts"],
+        steps: ["Wash poha", "Sauté spices and onions", "Add poha and mix", "Garnish with coriander and lemon"]
+      },
+      {
+        name: "Maggi Masala",
+        ingredients: ["Maggi noodles", "Water", "Vegetables", "Masala packet"],
+        steps: ["Boil water", "Add veggies and noodles", "Add masala", "Cook until done"]
+      },
+      {
+        name: "Samosa",
+        ingredients: ["Maida", "Potatoes", "Peas", "Spices", "Oil"],
+        steps: ["Prepare dough", "Make potato filling", "Stuff and shape samosas", "Deep fry and serve"]
+      }
+    ];
+
+    let currentRecipeIndex = 0;
+
+    function showNextRecipe() {
+      const recipe = recipes[currentRecipeIndex];
+
+      document.getElementById("recipeName").innerText = recipe.name;
+
+      const ingredientsList = document.getElementById("ingredientsList");
+      ingredientsList.innerHTML = "";
+      recipe.ingredients.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        ingredientsList.appendChild(li);
+      });
+
+      const stepsList = document.getElementById("stepsList");
+      stepsList.innerHTML = "";
+      recipe.steps.forEach(step => {
+        const li = document.createElement("li");
+        li.textContent = step;
+        stepsList.appendChild(li);
+      });
+
+      currentRecipeIndex = (currentRecipeIndex + 1) % recipes.length;
+    }
+  </script>
+
+</body>
+</html>
